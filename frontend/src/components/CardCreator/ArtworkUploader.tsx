@@ -3,6 +3,11 @@ interface Props {
     setArtwork: (image?: string) => void;
 }
 
+const API_BASE_URL =
+    window.location.hostname === 'localhost'
+        ? 'http://localhost:4000'
+        : 'https://greensboro-yesterday-hon-chance.trycloudflare.com';
+
 export default function ArtworkUploader({ artwork, setArtwork }: Props) {
     async function handleUpload(
         event: React.ChangeEvent<HTMLInputElement>,
@@ -15,7 +20,7 @@ export default function ArtworkUploader({ artwork, setArtwork }: Props) {
         formData.append('file', file);
 
         const response = await fetch(
-            'http://localhost:4000/uploads/artwork',
+            `${API_BASE_URL}/uploads/artwork`,
             {
                 method: 'POST',
                 body: formData,

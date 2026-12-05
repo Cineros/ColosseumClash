@@ -1,7 +1,8 @@
 import { useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import { mapDatabaseCardToCardData } from '../..//utils/cardMapper.ts';
+import { mapDatabaseCardToCardData } from '../../utils/cardMapper.ts';
 import Card from '../../components/CardCreator/Card/Card.tsx';
+import './GalleryPage.css';
 
 interface Card {
     id: string;
@@ -29,6 +30,11 @@ interface Card {
     };
 }
 
+const API_BASE_URL =
+    window.location.hostname === 'localhost'
+        ? 'http://localhost:4000'
+        : 'https://greensboro-yesterday-hon-chance.trycloudflare.com';
+
 export default function GalleryPage() {
     const [cards, setCards] = useState<Card[]>([]);
     const [loading, setLoading] = useState(true);
@@ -36,7 +42,7 @@ export default function GalleryPage() {
     const navigate = useNavigate();
 
     useEffect(() => {
-        fetch('http://localhost:4000/cards')
+        fetch(`${API_BASE_URL}/cards`)
             .then((response) => {
                 if (!response.ok) {
                     throw new Error('Failed to fetch cards');
@@ -60,7 +66,7 @@ export default function GalleryPage() {
     }
 
     return (
-        <div>
+        <div className="gallery-page">
             <h1>Gallery</h1>
 
             <p>Browse created cards and templates.</p>
@@ -68,23 +74,26 @@ export default function GalleryPage() {
             {cards.length === 0 ? (
                 <p>No cards found.</p>
             ) : (
-                <div>
+                <div className="card-grid">
                     {cards.map((card) => (
                         <div
                             key={card.id}
+                            className="card-grid-item"
                             onClick={() => navigate(`/creator/${card.id}`)}
-                            style={{ cursor: 'pointer' }}
                         >
                             <Card data={mapDatabaseCardToCardData(card)} />
                         </div>
                     ))}
                 </div>
             )}
+
             {editingCard && (
                 <div>
                     <h2>Editing: {editingCard.title}</h2>
 
-                    <button onClick={() => setEditingCard(null)}>Cancel</button>
+                    <button onClick={() => setEditingCard(null)}>
+                        Cancel
+                    </button>
                 </div>
             )}
         </div>

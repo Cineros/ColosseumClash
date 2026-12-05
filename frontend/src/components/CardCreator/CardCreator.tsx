@@ -10,6 +10,11 @@ import type { CardData } from '../../types/CardData';
 import './CardCreator.css';
 import CardPrintWrapper from './Card/CardPrintWrapper';
 
+const API_BASE_URL =
+    window.location.hostname === 'localhost'
+        ? 'http://localhost:4000'
+        : 'https://greensboro-yesterday-hon-chance.trycloudflare.com';
+
 const defaultCard: CardData = {
     title: 'Ancient Dragon',
 
@@ -61,7 +66,7 @@ export default function CardCreator({ cardId }: Props) {
             return;
         }
 
-        const response = await fetch(`http://localhost:4000/cards/${cardId}`, {
+        const response = await fetch(`${API_BASE_URL}/cards/${cardId}`, {
             method: 'PATCH',
             headers: {
                 'Content-Type': 'application/json',
@@ -71,6 +76,7 @@ export default function CardCreator({ cardId }: Props) {
                 description: card.description,
                 creator: card.metadata?.creator,
                 artist: card.artist,
+                artwork: card.artwork,
                 colors: card.colors,
                 costs: card.costs,
                 primaryType: card.typeInfo.primary,
@@ -93,7 +99,7 @@ export default function CardCreator({ cardId }: Props) {
     }
 
     async function handleCreate() {
-        const response = await fetch('http://localhost:4000/cards', {
+        const response = await fetch(`${API_BASE_URL}/cards`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -104,6 +110,7 @@ export default function CardCreator({ cardId }: Props) {
                 description: card.description,
                 creator: card.metadata?.creator,
                 artist: card.artist,
+                artwork: card.artwork,
                 colors: card.colors,
                 costs: card.costs,
                 primaryType: card.typeInfo.primary,
@@ -138,7 +145,7 @@ export default function CardCreator({ cardId }: Props) {
             return;
         }
 
-        const response = await fetch(`http://localhost:4000/cards/${cardId}`, {
+        const response = await fetch(`${API_BASE_URL}/cards/${cardId}`, {
             method: 'DELETE',
         });
 
@@ -154,7 +161,7 @@ export default function CardCreator({ cardId }: Props) {
             return;
         }
 
-        fetch(`http://localhost:4000/cards/${cardId}`)
+        fetch(`${API_BASE_URL}/cards/${cardId}`)
             .then((response) => {
                 if (!response.ok) {
                     throw new Error('Failed to fetch card');

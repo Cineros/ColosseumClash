@@ -5,7 +5,7 @@ export const COLOR_MAP: Record<CardColor, string> = {
     red: '#a01010ff',
     blue: '#164899ff',
     green: '#005f08ff',
-    yellow: '#d3c726ff',
+    yellow: '#9e9622ff',
     black: '#272727ff',
     purple: '#5e3088ff',
     orange: '#ce5600ff',
